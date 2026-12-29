@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Format, typecheck, lint, unit tests
+        run: npm run verify
+      - name: Build web app
+        run: npm run build
+      - name: End-to-end, web app (Chrome, desktop + phone, English + Arabic)
+        run: npm run e2e
+        env:
+          SCREENSHOTS: /tmp
+      - name: Build mobile app (web bundle for E2E)
+        run: npm run build:mobile
+      - name: End-to-end, mobile app (Chrome, phone viewport, English + Arabic)
+        run: npm run e2e:mobile
+        env:
+          SCREENSHOTS: /tmp

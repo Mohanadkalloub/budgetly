@@ -1,0 +1,43 @@
+.donut {
+  position: relative;
+  flex: none;
+}
+.donutCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+}
+.trend {
+  margin: 0;
+}
+.trendSvg {
+  display: block;
+  overflow: visible;
+}
+.axisText {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}

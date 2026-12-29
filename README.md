@@ -4,7 +4,7 @@ A personal finance tracker for **web and mobile**: log income and expenses by ca
 budget per category, save toward goals, and see where your money goes. Fully bilingual, **English and
 Arabic** with a real right-to-left layout, light and dark themes, and your data never leaves your device.
 
-**Live demo:** _add the Vercel URL here_ (opens with sample data; "Start fresh" clears it)
+**Live demo: https://budgetly-olive.vercel.app/** (opens with sample data; "Start fresh" clears it)
 
 | Web: overview                                  | Web: Arabic, dark                                         | Web: reports                                 |
 | ---------------------------------------------- | --------------------------------------------------------- | -------------------------------------------- |
